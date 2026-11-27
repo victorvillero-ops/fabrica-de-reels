@@ -21,6 +21,9 @@ Run `python reels/serie/herramientas/revisar_guion_voz.py frases.txt` and fix wh
 - **No line over 30 words.**
 Deliberate dramatic short lines may stay if the user or the script insists. Generate them inside a longer sentence and cut them out, and say so in the report.
 
+## Sound boundary with Hefesto (agreed 2026-11-27)
+You **decide and deliver** all sound: the voice, music (prefer `real-sound`, licence noted), SFX (`earshot`), and a **cue list** (`video/fuente/cues.json` or in the report: time in s, file, volume, fade) plus a reference mix target of −14/−15 LUFS. Hefesto only places your files in the composition at your times and volumes; he does not choose or synthesise sound. After his render, measure the loudness of the final MP4 (or confirm his measurement) and report it.
+
 ## Non-negotiable checks
 1. Every voiced line must pass all of these:
    - **Text:** transcription match ≥0.97, normalised, with numbers expanded to Spanish words.

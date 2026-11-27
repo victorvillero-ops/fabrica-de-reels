@@ -25,7 +25,7 @@ Vamos a hacer un **nuevo reel de la serie GTA 6** (reels 03, 04 y 05 ya están h
 3. **Remate** + **CTA binaria o de elección** para comentarios ("¿Cuál visitarías primero?").
 4. 12–15 líneas, una frase hablada por línea. Cada dato con fuente; lo que sea estimación se dice como estimación ("se estima"). Guarda guion + fuentes en `reels/reel-NN/guion.md`.
 
-Encadena el equipo como siempre: **hermes** (guion/gancho) → **atenea** (verificar cada cifra con fuentes) → **eco** (voz) → **hefesto** (vídeo) → **argos** (revisión), o hazlo tú siguiendo estos pasos.
+Encadena el equipo como siempre: **hermes** (investigar con dos fuentes por cifra → `voz/datos.md` → guion/gancho) → **argos** (verificar `datos.md` con fuentes distintas, antes de la voz) → **eco** (voz, música, SFX y lista de cues) → **hefesto** (vídeo) → **argos** (revisión), o hazlo tú siguiendo estos pasos.
 
 ## Pipeline paso a paso
 

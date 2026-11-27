@@ -24,16 +24,17 @@ The user named the team after Greek mythology and refers to agents by these name
 
 | Agent | Role |
 |---|---|
-| `hermes` | content strategy: ideas, trends, hooks, reel scripts, captions, calendars |
-| `atenea` | research and fact-checking (read-only, sourced briefs) |
-| `eco` | voice and audio: VoiceStudio voiceovers and clones with verification, SFX, music |
-| `hefesto` | video production: HyperFrames, GTA series builder, Lemo-Opuscar, onetake, Motion Canvas, Manim |
-| `argos` | independent quality review of videos, voice, pages, facts |
+| `hermes` | research + content strategy: sourced fact table (`voz/datos.md`, two sources per figure), ideas, trends, hooks, reel scripts, captions, calendars; research-only briefs too |
+| `eco` | voice and all sound: VoiceStudio voiceovers and clones with verification; chooses music/SFX and delivers a cue list |
+| `hefesto` | video production: HyperFrames, GTA series builder, Lemo-Opuscar, onetake, Motion Canvas, Manim; places Eco's sound, never picks it |
+| `argos` | the only independent check: fact gate on `datos.md` before the voice, final review of deliverables (audits the makers' measurements instead of redoing them) |
 | `dedalo` | web and UI design/build (hands finishing to the `impeccable-*` agents) |
 | `mnemosine` | knowledge (Obsidian, second brain) and office documents |
 | `prometeo` | finding, reviewing and installing skills/tools (installs only with approval) |
 
-Typical reel chain: hermes → atenea → eco → hefesto → argos.
+Typical reel chain: hermes → argos (fact gate) → eco → hefesto → argos (final review).
+
+`atenea` (research) was merged into `hermes` on 2026-11-27 after a team review: in all 5 past briefs they ran back to back. Her old definition is kept in `.claude/agentes-archivados/atenea.md` (not loaded). If the user says "Atenea", use `hermes` in research-only mode.
 
 ## Reel pipeline (how a reel is made)
 
