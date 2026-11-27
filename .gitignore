@@ -11,6 +11,7 @@
 /.claude/*
 !/.claude/agents/
 !/.claude/agentes-archivados/
+/.claude/agentes-archivados/impeccable/
 /.claude/agents/impeccable-*
 
 # reels: builder de la serie, scripts de voz, guiones y fuentes de cada vídeo

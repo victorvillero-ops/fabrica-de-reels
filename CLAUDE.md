@@ -12,7 +12,8 @@ Not a single app: a Windows 11 workspace for producing **Spanish-language vertic
 | `reels/serie/` | shared code for the GTA 6 series (reels 03–05) and `herramientas/` (voice verification helpers) |
 | `reels/reel-02/remotion/`, `reels/muestra-motion-canvas/mc/` | one-off comparisons in Remotion and Motion Canvas; HyperFrames is the default |
 | `lemo-opuscar/` | separate cloned project with its own `CLAUDE.md` — read that when working inside it |
-| `.claude/skills/` | project skills (HyperFrames, earshot, viral/reel skills, impeccable, taste, Obsidian…). Several are symlinks into `.agents/skills/`, installed with `npx skills add` (see `skills-lock.json`) |
+| `.claude/skills/` | symlink to `D:\Skills y Modelos Locales\Skills\` — the 42 active skills (HyperFrames, earshot, real-sound, GSAP core, viral/reel skills…). Some are symlinks into `.agents/skills/`, installed with `npx skills add` (see `skills-lock.json`) |
+| `D:\Skills y Modelos Locales\Skills-aparcadas\` | 16 skills parked on 2026-11-27 to cut startup tokens: web (impeccable, design-taste-frontend, animate, gsap-react, gsap-frameworks, gsap-scrolltrigger, copywriting), Obsidian/second-brain (obsidian-*, json-canvas, second-brain*) and remotion-best-practices. Not deleted: move a folder back into `Skills\` to reactivate it (next session), or read its `SKILL.md` directly for one-off use |
 | `ATLAS/` | empty on purpose (a shelved project) |
 | `package.json` | only `matter-js`; no scripts |
 
@@ -28,11 +29,13 @@ The user named the team after Greek mythology and refers to agents by these name
 | `eco` | voice and all sound: VoiceStudio voiceovers and clones with verification; chooses music/SFX and delivers a cue list |
 | `hefesto` | video production: HyperFrames, GTA series builder, Lemo-Opuscar, onetake, Motion Canvas, Manim; places Eco's sound, never picks it |
 | `argos` | the only independent check: fact gate on `datos.md` before the voice, final review of deliverables (audits the makers' measurements instead of redoing them) |
-| `dedalo` | web and UI design/build (hands finishing to the `impeccable-*` agents) |
-| `mnemosine` | knowledge (Obsidian, second brain) and office documents |
 | `prometeo` | finding, reviewing and installing skills/tools (installs only with approval) |
 
 Typical reel chain: hermes → argos (fact gate) → eco → hefesto → argos (final review).
+
+Each agent's frontmatter has a `tools:` whitelist (only what it uses, so it does not load the ~600 connector tools) and `model:` (`sonnet` for eco, argos, prometeo; hermes and hefesto inherit Opus). Keep that when editing agents. **Phase 1 of the 2026-11-27 optimisation**; the full pre-change state is backed up as **SISTEMA MK1** in `D:\El Claudio\Backups\SISTEMA MK1\` (see its `RESTAURAR.md`; git tag `sistema-mk1`).
+
+Parked agents in `.claude/agentes-archivados/` (not loaded; move back into `agents/` to reactivate): `dedalo` (web/UI), `mnemosine` (Obsidian, office documents), the five `impeccable-*` (in `impeccable/`). Reactivating dedalo also needs the web skills back from `Skills-aparcadas`. The impeccable hooks were removed from `.claude/settings.local.json`.
 
 `atenea` (research) was merged into `hermes` on 2026-11-27 after a team review: in all 5 past briefs they ran back to back. Her old definition is kept in `.claude/agentes-archivados/atenea.md` (not loaded). If the user says "Atenea", use `hermes` in research-only mode.
 

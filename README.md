@@ -9,7 +9,7 @@ Sistema para producir **reels verticales en español (1080×1920)** con un equip
 | Ruta | Qué es |
 |---|---|
 | `CLAUDE.md` | Instrucciones que Claude Code lee al abrir la carpeta: pipeline completo, comandos y reglas de calidad. **Empieza por aquí.** |
-| `.claude/agents/` | El equipo de agentes (mitología griega): `hermes` (investigación, estrategia y guiones; absorbió a Atenea el 27-11-2026), `eco` (voz y audio), `hefesto` (vídeo), `argos` (revisión de calidad), `dedalo` (web), `mnemosine` (conocimiento/documentos), `prometeo` (herramientas). |
+| `.claude/agents/` | El equipo de agentes (mitología griega): `hermes` (investigación, estrategia y guiones; absorbió a Atenea el 27-11-2026), `eco` (voz y audio), `hefesto` (vídeo), `argos` (revisión de calidad), `prometeo` (herramientas). Aparcados en `.claude/agentes-archivados/`: `dedalo` (web) y `mnemosine` (conocimiento/documentos). |
 | `reels/serie/` | Builder compartido de la serie GTA: `serie.py` (clase `Reel`: tiempos por palabra, subtítulos, SFX, mundo 3D), `mundo_base.js` (Leonida al atardecer), `ayudas.js` (cámara, etiquetas 3D), `herramientas/` (transcripción, acento, similitud de voz, tiempos por palabra) y `PROMPT-serie-gta.md` (prompt listo para pegar en una sesión nueva y hacer otro reel). |
 | `reels/reel-0X/` | Cada reel: `guion.md` (guion, fuentes, análisis), `voz/frases.txt` + scripts de voz, `video/fuente/construir.py` (genera el HTML del vídeo) y `tiempos.json`/`palabras.json`. |
 | `perfil/perfil.html` | La foto de perfil de la cuenta, dibujada en SVG. |
