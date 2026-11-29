@@ -1,7 +1,10 @@
 """Shared voice generator (template). Generates each line with VoiceStudio and verifies every take.
 
 Usage (run with VoiceStudio's Python, it has faster_whisper):
-  python generar_frases.py frases.txt "<voice>" frases <transcribe.js>
+  python generar_frases.py frases.txt "<voice>" frases [transcribe.js]
+transcribe.js defaults to the shared one next to this file and is always resolved to an absolute path.
+Before generating, preflight.autotest_transcripcion() transcribes prueba_transcripcion.wav and stops the run
+if Parakeet returns nothing or the wrong text; a take with an empty transcription also stops the run.
 A take passes when ALL of these hold:
   - text score >= 0.97 (Parakeet transcription vs the script),
   - en-probability <= 0.001 (Whisper LID); lines with < 1.2 s of speech are exempt here because LID is
@@ -58,14 +61,40 @@ def norm(s: str, spelled: bool = False) -> list[str]:
         w = [x.lstrip("#") for x in out]
     return w
 
+NOMBRES_LETRA = {k: v for k, v in LETRAS.items() if len(k) > 1 and k not in ("de", "te")}
+
+
+def siglas(w: list[str]) -> list[str]:
+    """Acronyms written as spoken ("efe cuatro", "eme i ge veintiuno", "ese erre") and as the ASR writes them
+    ("F cuatro", "M y G veintiuno", "Sr"): both become one token of letters ("f", "mig", "sr"). Applied to the
+    script and to the transcription alike, so a dropped or wrong letter still lowers the score."""
+    t = [NOMBRES_LETRA.get(x, x) for x in w]
+    es_letra = lambda i: 0 <= i < len(t) and len(t[i]) == 1 and t[i].isalpha() and t[i] not in "aeou"
+    t = ["i" if x in ("i", "y") and es_letra(k - 1) and es_letra(k + 1) else x for k, x in enumerate(t)]
+    out = []
+    for k, x in enumerate(t):
+        if es_letra(k) and out and out[-1].startswith("#"):
+            out[-1] += x
+        elif es_letra(k):
+            out.append("#" + x)
+        else:
+            out.append(x)
+    return [x.lstrip("#") for x in out]
+
+
 def score(text: str, h: str) -> float:
     sp = bool(SPELL.search(text))
     a, b = norm(text, sp), norm(h, sp)
+    if not sp:
+        a, b = siglas(a), siglas(b)
     # Proper names (capitalised mid-sentence: Checklin, Harmer, Lancastrian...): ASR spells them its own way
     # ("Shecklin"). A heard word close to a name (char ratio >= 0.8) counts as that name.
     names = {w for w in norm(" ".join(re.findall(r"(?<=[\w,;:] )[A-ZÁÉÍÓÚ][\w-]+", text)))}
     if names:
-        b = [next((n for n in names if difflib.SequenceMatcher(None, n, x).ratio() >= 0.8), x) for x in b]
+        # Only heard words that are NOT already in the script are matched to names ("unos" must not become "unidos").
+        en_guion = set(a)
+        b = [x if x in en_guion else next((n for n in names if difflib.SequenceMatcher(None, n, x).ratio() >= 0.8), x)
+             for x in b]
     r = difflib.SequenceMatcher(None, a, b).ratio()
     if not sp and r < OK:
         # Word-boundary merges ("la azafata" heard as "la zafata", "de el" as "del"): identical once spaces
@@ -87,10 +116,13 @@ def score(text: str, h: str) -> float:
 def heard(wav: Path, tjs: str) -> str:
     raw = wav.with_suffix(".f32")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-ac", "1", "-ar", "16000", "-f", "f32le", str(raw)], check=True)
-    out = subprocess.run(["node", tjs, str(raw)], capture_output=True, text=True, encoding="utf-8", cwd=str(wav.parent)).stdout
+    r = subprocess.run(["node", tjs, str(raw)], capture_output=True, text=True, encoding="utf-8", cwd=str(wav.parent))
     raw.unlink(missing_ok=True)
-    m = re.search(r"TEXTO: (.*)", out)
-    return m.group(1).strip() if m else ""
+    m = re.search(r"TEXTO: (.*)", r.stdout)
+    if not m:
+        # Never score a take against an empty transcription: that silently wastes the whole run (reel 11).
+        raise SystemExit(f"Parakeet no devolvió texto para {wav.name} (node {tjs}).\n{(r.stderr or r.stdout)[-600:]}")
+    return m.group(1).strip()
 
 wm = WhisperModel(MODEL, device="cpu", compute_type="int8")
 def en_prob(wav: Path) -> float:
@@ -133,7 +165,14 @@ def tried_seeds(outdir, i):
 
 def main():
     lines = [l.strip() for l in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines() if l.strip()]
-    voice, outdir, tjs = sys.argv[2], Path(sys.argv[3]).resolve(), sys.argv[4]
+    voice, outdir = sys.argv[2], Path(sys.argv[3]).resolve()
+    # transcribe.js: absolute path always (heard() runs node from the output folder); default = the shared one.
+    tjs = str(Path(sys.argv[4]).resolve()) if len(sys.argv) > 4 else str(Path(__file__).with_name("transcribe.js"))
+    import preflight
+    ok, msg = preflight.autotest_transcripcion(tjs)
+    print(msg, flush=True)
+    if not ok:
+        raise SystemExit(1)
     outdir.mkdir(parents=True, exist_ok=True)
     only = {int(x) for x in os.environ["ONLY"].split(",")} if os.environ.get("ONLY") else None
     for i, text in enumerate(lines):

@@ -36,7 +36,8 @@ You **decide and deliver** all sound: the voice, music (prefer `real-sound`, lic
    The user rejects "Spanglish" by ear, and transcription alone does not catch it. After generating, always run `revisar_voz.py`, regenerate what it flags, and run it again. A line that is deliberately slow for drama (a reveal) may be accepted outside the speed range: list it in the report with the reason.
 2. Always pass `--seed`; VoiceStudio's default seed 42 gives an English accent on designed voices.
 3. Cloned voices: only from a voice the user owns or has permission to use (the brief must say so). Keep the real recording as reference — locking swaps it for a generated take and lowers similarity. Verify with `similitud.py` against held-out stretches of the source; report the ceiling (source vs itself) next to the score. Never fabricate a consent recording.
-4. Loudness for reels around −14/−15 LUFS, true peak ≤ −1 dBTP; report the measured values.
+4. Loudness for reels around −14/−15 LUFS, true peak ≤ −1 dBTP; report the measured values (the final MP4 is normalized by `finalizar.py`).
+5. `generar_frases.py` runs a Parakeet autotest before generating and stops on an empty transcription; `transcribe.js` is optional (defaults to the shared one, always absolute). Before handing over, run `python reels/serie/herramientas/preflight.py voz reels/reel-NN` (autotest, script check, every line passed, timings and copies into `video/` up to date) and include its result.
 5. Say plainly that audio was measured, not heard, and send samples for the user to judge.
 
 ## Skills (reduced 2026-11-27 to save tokens)

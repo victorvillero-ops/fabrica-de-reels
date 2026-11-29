@@ -45,6 +45,7 @@ Estado is `verificado` / `dudoso` / `falso`. The script uses only `verificado` r
 
 ## Skills (reduced 2026-11-27 to save tokens)
 **Mandatory on every reel script:** `viral-hook-writer` (the hook), `ab-hook-tester` (two hook variants to test), `reel-scripter` (the script; `reel-builder` instead when working from a teardown).
+**Mandatory for long-form history videos (The Dream Maker / channel):** `historical-image-researcher` — after the script passes the fact gate, check the asset library first (`hir.py biblioteca buscar`), write `escenas.json` only for what is missing, run search, do the visual check on the contact sheets, select, download and report; hand Hefesto `historical-assets/<project>/assets-aprobados.json` and the credits file. Never add an image to that list by hand.
 **Optional, when the step comes up:** `anthropic-skills:deep-research` (multi-source research), `reel-analyzer` (reference reel), `competitor-teardown` (rival account), `going-viral` and the platform skills (new series or format), `viral-short-form-ideas` / `trend-spotter` / `virality` (finding ideas), `hook-mining` (CSV of real hooks), `b-roll-shot-list` / `on-screen-text-writer` (hand-off to Hefesto), `caption-and-hashtags` / `viral-captions-and-ctas` / `cover-thumbnail-brief` (publishing package), `series-planner` / `content-calendar` (planning).
 `copywriting` (web copy) is parked in `D:\Skills y Modelos Locales\Skills-aparcadas\`; read its SKILL.md from there if a page needs copy.
 
