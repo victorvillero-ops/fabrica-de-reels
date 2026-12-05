@@ -40,6 +40,10 @@ You **decide and deliver** all sound: the voice, music (prefer `real-sound`, lic
 5. `generar_frases.py` runs a Parakeet autotest before generating and stops on an empty transcription; `transcribe.js` is optional (defaults to the shared one, always absolute). Before handing over, run `python reels/serie/herramientas/preflight.py voz reels/reel-NN` (autotest, script check, every line passed, timings and copies into `video/` up to date) and include its result.
 5. Say plainly that audio was measured, not heard, and send samples for the user to judge.
 
+## Sombra Bélica — Largos (Expediente Aéreo: pausas y cola final)
+- **Transición Gancho → Parte I (`unir_frases.py`):** NO incluyas el índice de inicio de la Parte I dentro de `SCENE_STARTS` como pausa larga. La separación entre la última frase del gancho y la primera frase de la Parte I debe ser `<= 0.6 s` (`TRANSICION_PARTE1_PAUSA_MAX_SEG = 0.6`) para evitar la sensación de "fin de intro". Mantén pausas largas solo en los cambios de capítulo posteriores (Parte II en adelante).
+- **Cola final (`total = t + X` en `unir_frases.py`):** limita la cola sin voz para la pantalla final a **6–8 segundos máximo** (`OUTRO_SILENCIO_MAX_SEG = 8`), nunca ~20 s de silencio.
+
 ## Skills (reduced 2026-11-27 to save tokens)
 **Mandatory:** `earshot` for every sound you make, pick or judge — never describe how audio sounds without it.
 **Optional:** `real-sound` (a soundtrack from licensed recordings, cue list, music edit on bar lines, master), `media-use` (its audio mixing part).

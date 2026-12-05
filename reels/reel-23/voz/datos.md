@@ -1,0 +1,20 @@
+# Tabla de afirmaciones verificadas — Reel 23 (`reel-23-dato-dia-venus`)
+
+| # | Dato (tal como se dice o muestra) | Fuente 1 (enlace y fecha) | Fuente 2 (enlace y fecha) | Estado |
+|---|---|---|---|---|
+| 1 | La rotación sideral de Venus dura 243 días terrestres (`-5832,6` horas / `-243,018` días; el signo negativo indica rotación retrógrada). | [NASA NSSDC — Venus Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html) (consultado 2026; `Sidereal rotation period: -5832.6 hrs` = `243,025` días) | [ESA — Venus compared to Earth](https://www.esa.int/articles/about-us/directorates/science/venus-express/venus-compared-to-earth) (consultado 2026; `243 Earth days (retrograde)`) · [NASA JPL SSD — Planetary Physical Parameters](https://ssd.jpl.nasa.gov/planets/phys_par.html) (consultado 2026; `-243.018 days`) | verificado |
+| 2 | La traslación orbital de Venus alrededor del Sol dura aproximadamente 225 días terrestres (`224,7` días exactos), por lo que su rotación sideral supera a su año. | [NASA NSSDC — Venus Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html) (consultado 2026; `Sidereal orbit period: 224.701 days`) | [ESA — Venus compared to Earth](https://www.esa.int/articles/about-us/directorates/science/venus-express/venus-compared-to-earth) (consultado 2026; `224.7 Earth days`) · [NASA Science — Venus Facts](https://science.nasa.gov/venus/venus-facts/) (consultado 2026; `225 Earth days`) | verificado |
+| 3 | La velocidad ecuatorial de rotación de Venus es de apenas ~6,5 km/h (`6,52 km/h`), comparable al ritmo de caminar rápido. | [NASA NSSDC — Venus Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html) (consultado 2026; radio ecuatorial `6051,8 km`, periodo `-5832,6 h` → `2π·6051,8 / 5832,6 = 6,519 km/h`) | [NASA JPL SSD — Planetary Physical Parameters](https://ssd.jpl.nasa.gov/planets/phys_par.html) (consultado 2026; radio ecuatorial `6051,8 km`, periodo `-243,018 d` → `6,519 km/h`) | verificado |
+| 4 | Venus tiene rotación retrógrada (gira de este a oeste, en sentido contrario a la mayoría de planetas), por lo que allí el Sol sale por el oeste y se pone por el este. | [NASA Science — Venus Facts](https://science.nasa.gov/venus/venus-facts/) (consultado 2026; rotación retrógrada, el Sol sale por el oeste) | [NASA Space Place — All About Venus](https://spaceplace.nasa.gov/all-about-venus/en/) (consultado 2026; *"Venus rotates backwards, the Sun rises in the west and sets in the east"*) · [ESA — Venus compared to Earth](https://www.esa.int/articles/about-us/directorates/science/venus-express/venus-compared-to-earth) (consultado 2026; rotación `retrograde`) | verificado |
+| 5 | El día solar de Venus (de un amanecer al siguiente) dura aproximadamente 117 días terrestres (`116,75` días / `2802,0` horas) al combinarse su lenta rotación retrógrada con su traslación orbital. | [NASA NSSDC — Venus Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html) (consultado 2026; `Length of day: 2802.0 hrs` = `116,75` días) | [NASA Science — Venus Facts](https://science.nasa.gov/venus/venus-facts/) (consultado 2026; `117 Earth days` entre amaneceres) · [NASA Space Place — All About Venus](https://spaceplace.nasa.gov/all-about-venus/en/) (consultado 2026; `117 Earth days`) | verificado |
+
+## Mapeo de frases (`frases.txt`) → fila de `datos.md`
+- Línea 1: Gancho paradójico (filas 1 y 2: rotación `243 d` > año `225 d`).
+- Línea 2: Fila 1 (`243` días terrestres sobre su eje).
+- Línea 3: Fila 2 (`~225` días / `224,7` días en completar su órbita alrededor del Sol).
+- Línea 4: Fila 3 (`6,5` km/h en el ecuador).
+- Línea 5: Fila 3 (comparación cotidiana: ritmo de caminar rápido).
+- Línea 6: Fila 4 (rotación retrógrada, al revés que casi todo el sistema solar).
+- Línea 7: Fila 4 (el Sol sale por el oeste).
+- Línea 8: Fila 5 (`117` días terrestres entre dos amaneceres al combinarse giro y órbita).
+- Línea 9: Cierre circular conectado al fotograma 0 (filas 1 y 2: reloj más lento que el calendario).

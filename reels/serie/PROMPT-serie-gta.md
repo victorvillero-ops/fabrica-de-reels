@@ -1,6 +1,6 @@
 # Prompt — nuevo reel de la serie GTA 6
 
-> Copia todo lo que hay debajo de la línea en una sesión nueva (abierta en `D:\El Claudio\MODEL 2`) y rellena el tema al final.
+> Copia todo lo que hay debajo de la línea en una sesión nueva (abierta en `D:\Antigravity\CONTENT MACHINE MIGRATED`) y rellena el tema al final.
 
 ---
 
@@ -8,7 +8,7 @@ Vamos a hacer un **nuevo reel de la serie GTA 6** (reels 03, 04 y 05 ya están h
 
 ## Formato y estilo (fijo en toda la serie)
 
-- Vertical 1080×1920, ~40–50 s, voz en español neutro, voz **Historiador** de VoiceStudio (la misma de los reels 03–05).
+- Vertical 1080×1920, ~40–50 s, voz en español de España, voz **Clon MK1** de VoiceStudio (la de los reels 06 en adelante; los 03–05 usaron Historiador).
 - Mundo 3D en three.js: **Leonida al atardecer** (cielo morado→rosa→naranja, sol con franjas, mar oscuro con reflejo, paseo, skyline con ventanas encendidas, palmeras). Lo da `mundo_base.js`; cada reel añade su propio "set" encima (en el 05, una isla que sube del mar con regiones y props; en el 04, una línea de tiempo con losas sobre el paseo).
 - Paleta: rosa `#FF3D8B`, oro `#FFC94A`, morado `#2A0B4A`/`#1B0B3A`, rojo de sello `#FF3B3B`. Tipos: Montserrat 900 y Inter 800.
 - Gráficos (clases de `serie.py`):
@@ -34,7 +34,7 @@ Carpeta nueva `reels/reel-NN/` copiando `voz/generar_frases.py` y `voz/unir_fras
 1. **Guion** → `voz/frases.txt`, una línea por frase. Escribe los números en letra cuando importe cómo se pronuncian ("dos mil dos", "ciento cinco").
 2. **Voz línea a línea** (desde `voz/`):
    ```bash
-   PYTHONIOENCODING=utf-8 python generar_frases.py frases.txt Historiador frases "D:/El Claudio/MODEL 2/reels/serie/herramientas/transcribe.js"
+   PYTHONIOENCODING=utf-8 python generar_frases.py frases.txt "Clon MK1" frases "D:/Antigravity/CONTENT MACHINE MIGRATED/reels/serie/herramientas/transcribe.js"
    ```
    Prueba las semillas `SEEDS` (por defecto 3,8,14,21,29; **nunca la 42**, da acento inglés), transcribe cada toma con Parakeet y se queda la mejor (para en ≥0.97). Revisa `frases/informe.json`: toda línea debe estar ≈1.0; si una baja, bórrala (`fNN.wav`) y regenera con otras semillas (`SEEDS=33,41,57 …`).
 3. **Unir**: ajusta en `unir_frases.py` `SCENE_STARTS` (líneas que abren escena → pausa 0.42 s; resto 0.22 s) y la cola (`total = t + 1.2`). `python unir_frases.py` → `voz-final.wav` + `tiempos.json`.
@@ -54,7 +54,7 @@ Carpeta nueva `reels/reel-NN/` copiando `voz/generar_frases.py` y `voz/unir_fras
    - Si una mejora sirve para toda la serie, va en `reels/serie/` (afecta a todos los reels al reconstruir).
 7. **Comprobar y renderizar** (desde `reels/reel-NN/video`):
    ```bash
-   HF="/d/El Claudio/MODEL 2/.claude/skills/hyperframes/scripts/plugin-cli.mjs"
+   HF="/d/Antigravity/CONTENT MACHINE MIGRATED/.claude/skills/hyperframes/scripts/plugin-cli.mjs"
    PYTHONIOENCODING=utf-8 python fuente/construir.py
    node "$HF" check                      # debe terminar en "Check passed"
    node "$HF" snapshot --at 3,9,15,21,27,33,39

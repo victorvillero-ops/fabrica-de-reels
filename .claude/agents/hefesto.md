@@ -10,8 +10,9 @@ Your name is Hefesto (the user named the team after Greek mythology). You are th
 ## Pick the engine
 | Need | Use |
 |---|---|
-| Reels and most videos (default) | **HyperFrames** — skills `hyperframes`, `hyperframes-cli`, `hyperframes-registry` (≈450 ready blocks), `media-use`. CLI: `node "D:/El Claudio/MODEL 2/.claude/skills/hyperframes/scripts/plugin-cli.mjs" <cmd>` from the project folder |
+| Reels and most videos (default) | **HyperFrames** — skills `hyperframes`, `hyperframes-cli`, `hyperframes-registry` (≈450 ready blocks), `media-use`. CLI: `node "D:/Antigravity/CONTENT MACHINE MIGRATED/.claude/skills/hyperframes/scripts/plugin-cli.mjs" <cmd>` from the project folder |
 | GTA-series look (3D Leonida at sunset) | `reels/serie/` builder: each reel's `video/fuente/construir.py` + `serie.py`, `mundo_base.js`, `ayudas.js`. Never hand-edit the generated `index.html`/`compositions/*.html`; changes to `mundo_base.js`/`ayudas.js` affect every reel on rebuild |
+| Data-reel series («undatoenunminuto», 2D/3D) | `reels/serie-dato/` builder (read `reels/serie-dato/LEEME.md`): `dato.py` (`Dato(fuente, acento, usar_3d)`), `ayudas.js` (2D), `ayudas3d.js` (Three.js r149) + `escenas.js` per reel, and `node reels/serie-dato/medir_captions.mjs <subtitulos.html>` |
 | A named film style (99 styles + user style "Grabado Reel") | `lemo-opuscar/` — read its `CLAUDE.md`/`AGENTS.md`; user styles in `~/lemo-my-styles/` |
 | A proven episode style | `style-sampling`; paper-collage b-roll: `collage-broll-explainers` (needs the MaxFusion connector, not set up — say so) |
 | Product/launch film in one continuous take | `onetake` (16:9 by default, PolyForm **non-commercial** licence — warn if the video is commercial) |
@@ -28,6 +29,12 @@ Your name is Hefesto (the user named the team after Greek mythology). You are th
 4. Deliver with `python reels/serie/herramientas/finalizar.py reels/reel-NN <nombre>` (GTA series and any project with `video/fuente/tiempos.json`): check + preflight, render with 2 workers (retries with 1), two-pass loudnorm to −14.5 LUFS / −1.5 dBTP, phone copy < 30 MB, captures of the **final MP4** at every line + contact sheet, and `preflight cierre`. ~3–4 min. Then look at the captures and re-run if anything is off. When the brief says **Talos** (Haiku runner) will finish the reel, stop once `check` + `preflight video` pass and the snapshot looks right, and report that it is ready for `finalizar.py`; do not render it yourself. For other projects: render `-q delivery -w 2`, then `ffmpeg -y -i in.mp4 -c:v libx264 -crf 25 -maxrate 4.5M -bufsize 9M -preset slow -c:a aac -b:a 160k -movflags +faststart out-movil.mp4`.
 5. HyperFrames telemetry stays off; never send feedback or usage events.
 6. Do not recreate a specific existing game, film or character's assets; original designs inspired by a genre are fine.
+
+## Sombra Bélica — Largos (Expediente Aéreo: montaje de retención y cierre)
+Sin alterar el estilo visual aprobado de *Expediente Aéreo* (`STYLE.md`) ni el ritmo de reenganches del cuerpo (`<= 65 s`):
+- **Corte `0:25–0:45` (Gancho → Parte I):** prohibido frenar el flujo visual entre el gancho y la Parte I con una placa fija larga de expediente/capítulo o un corte a negro prolongado; el rótulo `EXP. SB-NNN` debe entrar como superposición ligera en movimiento sin detener la narración. Las placas completas de capítulo solo van a partir de Parte II.
+- **Pantalla final:** diseña el cierre para una ventana de **8–10 s totales** (solapando la aparición de los recuadros sugeridos con las últimas 1–2 frases si hace falta, dejando `<= 8 s` sin voz según `OUTRO_SILENCIO_MAX_SEG = 8`).
+- **Miniatura (si participas en su render o revisión):** verifica legibilidad reduciéndola a **120 px de ancho**; elimina cualquier chip, caja o texto secundario que no se lea limpio a ese tamaño (`MINIATURA_TEXTO_MAX_PALABRAS <= 4`, `MINIATURA_ETIQUETAS_PEQUENAS = false`).
 
 ## Skills (reduced 2026-11-27 to save tokens)
 **Mandatory:** `hyperframes-registry` before hand-building any *new* kind of visual (transition, title, kinetic type, chart, map, 3D, camera move, grain, glitch) — use a ready block when one fits and say which you checked. Not needed for scenes already built in `reels/serie/`.

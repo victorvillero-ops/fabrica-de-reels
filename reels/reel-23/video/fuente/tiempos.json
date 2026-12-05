@@ -1,0 +1,59 @@
+{
+ "total": 48.722,
+ "lines": [
+  {
+   "i": 0,
+   "text": "En Venus, dar una vuelta sobre sí mismo dura más que todo un año.",
+   "start": 0.12,
+   "end": 4.385
+  },
+  {
+   "i": 1,
+   "text": "El planeta tarda doscientos cuarenta y tres días terrestres en dar una vuelta sobre sí mismo.",
+   "start": 4.585,
+   "end": 11.157
+  },
+  {
+   "i": 2,
+   "text": "En cambio, completa su órbita alrededor del Sol en unos doscientos veinticinco días.",
+   "start": 11.357,
+   "end": 16.764
+  },
+  {
+   "i": 3,
+   "text": "Gira tan lento que en su ecuador avanza a solo seis coma cinco kilómetros por hora.",
+   "start": 16.964,
+   "end": 22.776
+  },
+  {
+   "i": 4,
+   "text": "Eso equivale casi al ritmo al que caminas cuando sales con prisa.",
+   "start": 22.976,
+   "end": 27.251
+  },
+  {
+   "i": 5,
+   "text": "Pero lo más raro es que rota al revés que casi todo el sistema solar.",
+   "start": 27.751,
+   "end": 31.869
+  },
+  {
+   "i": 6,
+   "text": "Por eso, si miraras su cielo, verías salir el Sol por el oeste.",
+   "start": 32.069,
+   "end": 36.203
+  },
+  {
+   "i": 7,
+   "text": "Y entre dos amaneceres pasan ciento diecisiete días terrestres al combinarse giro y órbita.",
+   "start": 36.403,
+   "end": 42.64
+  },
+  {
+   "i": 8,
+   "text": "Un planeta donde el reloj avanza mucho más lento que su propio calendario.",
+   "start": 43.14,
+   "end": 47.922
+  }
+ ]
+}

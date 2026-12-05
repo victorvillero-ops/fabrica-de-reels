@@ -1,0 +1,112 @@
+{
+ "mezcla_objetivo_LUFS": "-14/-15, TP<=-1",
+ "total": 54.02,
+ "musica": "ninguna (igual que los reels 10-16 y 19: sin pista de música)",
+ "cues": [
+  {
+   "t": 0.05,
+   "linea": 0,
+   "file": "reel-20/video/assets/audio/subida-1.wav",
+   "vol": 0.32,
+   "nota": "gancho: arranque"
+  },
+  {
+   "t": 1.2,
+   "linea": 0,
+   "file": "reel-20/video/assets/audio/pop-1.wav",
+   "vol": 0.28,
+   "nota": "gancho: 60 y 100 veces"
+  },
+  {
+   "t": 8.4,
+   "linea": 1,
+   "file": "reel-20/video/assets/audio/pop-2.wav",
+   "vol": 0.3,
+   "nota": "revelación: solo 2 veces"
+  },
+  {
+   "t": 14.14,
+   "linea": 2,
+   "file": "reel-20/video/assets/audio/pop-1.wav",
+   "vol": 0.28,
+   "nota": "dato: 180 kilos"
+  },
+  {
+   "t": 16.42,
+   "linea": 2,
+   "file": "reel-20/video/assets/audio/pop-2.wav",
+   "vol": 0.26,
+   "nota": "comparación: carrito de golf"
+  },
+  {
+   "t": 18.44,
+   "linea": 3,
+   "file": "reel-20/video/assets/audio/pop-1.wav",
+   "vol": 0.26,
+   "nota": "año: 2019"
+  },
+  {
+   "t": 24.85,
+   "linea": 4,
+   "file": "reel-20/video/assets/audio/barrido-1.wav",
+   "vol": 0.3,
+   "nota": "inmersión: se sumerge"
+  },
+  {
+   "t": 29.06,
+   "linea": 4,
+   "file": "reel-20/video/assets/audio/pop-2.wav",
+   "vol": 0.28,
+   "nota": "pulso cae en picado"
+  },
+  {
+   "t": 30.9,
+   "linea": 5,
+   "file": "reel-20/video/assets/audio/latido-lento.wav",
+   "vol": 0.38,
+   "nota": "latido lento en inmersión: cada 30 segundos"
+  },
+  {
+   "t": 36.65,
+   "linea": 6,
+   "file": "reel-20/video/assets/audio/barrido-3.wav",
+   "vol": 0.34,
+   "nota": "whoosh: giro al subir a superficie"
+  },
+  {
+   "t": 40.64,
+   "linea": 6,
+   "file": "reel-20/video/assets/audio/pop-1.wav",
+   "vol": 0.3,
+   "nota": "pico: 37 latidos por minuto"
+  },
+  {
+   "t": 43.7,
+   "linea": 7,
+   "file": "reel-20/video/assets/audio/pop-2.wav",
+   "vol": 0.28,
+   "nota": "contraste: de 2 a 37 latidos"
+  },
+  {
+   "t": 48.95,
+   "linea": 8,
+   "file": "reel-20/video/assets/audio/barrido-3.wav",
+   "vol": 0.32,
+   "nota": "whoosh: cierre"
+  },
+  {
+   "t": 52.34,
+   "linea": 8,
+   "file": "reel-20/video/assets/audio/pop-1.wav",
+   "vol": 0.28,
+   "nota": "remate: más de 40 veces"
+  },
+  {
+   "t": 53.3,
+   "linea": 8,
+   "file": "reel-20/video/assets/audio/barrido-1.wav",
+   "vol": 0.25,
+   "nota": "cola: vuelve al inicio, enlaza con el bucle"
+  }
+ ]
+}

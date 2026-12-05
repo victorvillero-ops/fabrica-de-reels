@@ -1,0 +1,59 @@
+{
+ "total": 47.363,
+ "lines": [
+  {
+   "i": 0,
+   "text": "La nube de internet no está en el cielo, sino en el fondo del océano.",
+   "start": 0.12,
+   "end": 4.712
+  },
+  {
+   "i": 1,
+   "text": "El noventa y nueve por ciento del tráfico intercontinental viaja por cables submarinos.",
+   "start": 4.912,
+   "end": 11.2
+  },
+  {
+   "i": 2,
+   "text": "Suman más de un millón cuatrocientos mil kilómetros en cientos de líneas activas.",
+   "start": 11.4,
+   "end": 17.094
+  },
+  {
+   "i": 3,
+   "text": "Lo increíble es lo finos que son al cruzar el océano profundo.",
+   "start": 17.594,
+   "end": 21.517
+  },
+  {
+   "i": 4,
+   "text": "Hasta ocho mil metros abajo miden lo que una manguera de jardín.",
+   "start": 21.717,
+   "end": 25.819
+  },
+  {
+   "i": 5,
+   "text": "Llevan fibras como un cabello humano, cubiertas de cobre, acero y polietileno.",
+   "start": 26.019,
+   "end": 31.356
+  },
+  {
+   "i": 6,
+   "text": "Sufren más de cien averías anuales por anclas y pesca, no por tiburones.",
+   "start": 31.556,
+   "end": 36.367
+  },
+  {
+   "i": 7,
+   "text": "Casi nunca lo notas porque la red desvía tus datos por otra ruta.",
+   "start": 36.567,
+   "end": 41.044
+  },
+  {
+   "i": 8,
+   "text": "Así tu próximo mensaje cruzará el planeta por esa manguera en el fondo del mar.",
+   "start": 41.544,
+   "end": 46.563
+  }
+ ]
+}

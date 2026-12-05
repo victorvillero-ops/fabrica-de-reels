@@ -16,7 +16,9 @@ import json, os, re, subprocess, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-HF = Path("D:/El Claudio/MODEL 2/.claude/skills/hyperframes/scripts/plugin-cli.mjs")
+_HF_CLAUDE = HERE.parents[2] / ".claude/skills/hyperframes/scripts/plugin-cli.mjs"
+_HF_AGENTS = HERE.parents[2] / ".agents/skills/hyperframes/scripts/plugin-cli.mjs"
+HF = _HF_CLAUDE if _HF_CLAUDE.exists() else _HF_AGENTS
 ENV = {**os.environ, "PYTHONIOENCODING": "utf-8", "DO_NOT_TRACK": "1"}
 
 

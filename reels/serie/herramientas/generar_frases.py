@@ -19,11 +19,12 @@ them (same seed = same audio), so new seeds are used. Blank lines in frases.txt 
 Before generating, check the script with revisar_guion_voz.py.
 """
 import difflib, json, os, re, subprocess, sys, unicodedata
-sys.path.insert(0, 'D:/El Claudio/MODEL 2/reels/serie')
-sys.path.insert(0, 'D:/El Claudio/MODEL 2/reels/serie/herramientas')
+from pathlib import Path
+_HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(_HERE.parent))
+sys.path.insert(0, str(_HERE))
 from numeros_es import expandir
 import calidad_voz
-from pathlib import Path
 from faster_whisper import WhisperModel
 
 MODEL = r"D:\Skills y Modelos Locales\VoiceStudio\Modelos (OmniVoice Local)\hf_cache\models--deepdml--faster-whisper-large-v3-turbo-ct2\snapshots\4df90f75321148c3a29a9e2351b7ddf8f5b115a8"

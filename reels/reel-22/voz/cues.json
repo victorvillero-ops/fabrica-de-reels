@@ -1,0 +1,112 @@
+{
+ "mezcla_objetivo_LUFS": "-14/-15, TP<=-1",
+ "total": 71.92,
+ "musica": "ninguna",
+ "cues": [
+  {
+   "t": 0.05,
+   "linea": 0,
+   "file": "reel-22/video/assets/audio/subida-1.wav",
+   "vol": 0.3,
+   "nota": "gancho: arranque órbita sobre ventanilla"
+  },
+  {
+   "t": 4.84,
+   "linea": 0,
+   "file": "reel-22/video/assets/audio/pop-1.wav",
+   "vol": 0.26,
+   "nota": "gancho: ni una sola esquina"
+  },
+  {
+   "t": 6.98,
+   "linea": 1,
+   "file": "reel-22/video/assets/audio/pop-2.wav",
+   "vol": 0.28,
+   "nota": "año: 1952, morphing a ventana cuadrada"
+  },
+  {
+   "t": 15.18,
+   "linea": 1,
+   "file": "reel-22/video/assets/audio/clic-metal.wav",
+   "vol": 0.28,
+   "nota": "foley clic metálico: ventanas casi cuadradas"
+  },
+  {
+   "t": 16.92,
+   "linea": 2,
+   "file": "reel-22/video/assets/audio/pop-1.wav",
+   "vol": 0.28,
+   "nota": "dato: 1954"
+  },
+  {
+   "t": 27.76,
+   "linea": 3,
+   "file": "reel-22/video/assets/audio/aire-presion.wav",
+   "vol": 0.3,
+   "nota": "foley aire presurización: se presuriza como un globo (peak +0.34s en 28.10)"
+  },
+  {
+   "t": 35.72,
+   "linea": 4,
+   "file": "reel-22/video/assets/audio/pop-2.wav",
+   "vol": 0.28,
+   "nota": "tensión en esquinas"
+  },
+  {
+   "t": 41.54,
+   "linea": 5,
+   "file": "reel-22/video/assets/audio/clic-metal.wav",
+   "vol": 0.26,
+   "nota": "foley fractura/fatiga: microgrietas"
+  },
+  {
+   "t": 47.1,
+   "linea": 6,
+   "file": "reel-22/video/assets/audio/barrido-1.wav",
+   "vol": 0.28,
+   "nota": "transición: redondear las ventanas, flujo suave"
+  },
+  {
+   "t": 54.85,
+   "linea": 7,
+   "file": "reel-22/video/assets/audio/barrido-3.wav",
+   "vol": 0.32,
+   "nota": "giro final: despiece 3 capas acrílicas"
+  },
+  {
+   "t": 59.56,
+   "linea": 7,
+   "file": "reel-22/video/assets/audio/clic-metal.wav",
+   "vol": 0.25,
+   "nota": "foley despiece: tres capas acrílicas"
+  },
+  {
+   "t": 60.7,
+   "linea": 7,
+   "file": "reel-22/video/assets/audio/aire-presion.wav",
+   "vol": 0.26,
+   "nota": "foley válvula purga: equilibrar la presión (peak +0.34s en 61.04)"
+  },
+  {
+   "t": 64.05,
+   "linea": 8,
+   "file": "reel-22/video/assets/audio/barrido-3.wav",
+   "vol": 0.28,
+   "nota": "cierre: regreso a pose de bucle"
+  },
+  {
+   "t": 70.26,
+   "linea": 8,
+   "file": "reel-22/video/assets/audio/pop-1.wav",
+   "vol": 0.28,
+   "nota": "remate: con total seguridad"
+  },
+  {
+   "t": 71.15,
+   "linea": 8,
+   "file": "reel-22/video/assets/audio/barrido-1.wav",
+   "vol": 0.24,
+   "nota": "cola: enlaza con el bucle inicial"
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "mezcla_objetivo_LUFS": "-14/-15, TP<=-1",
+ "total": 48.722,
+ "musica": "ninguna",
+ "cues": [
+  {
+   "t": 0.05,
+   "linea": 0,
+   "file": "reel-23/video/assets/audio/subida-1.wav",
+   "vol": 0.28,
+   "nota": "gancho: arranque orbital sobre Venus, pulso violeta en anillo ecuatorial"
+  },
+  {
+   "t": 2.52,
+   "linea": 0,
+   "file": "reel-23/video/assets/audio/pop-1.wav",
+   "vol": 0.26,
+   "nota": "gancho: dura más que todo un año (UN DÍA > UN AÑO)"
+  },
+  {
+   "t": 5.67,
+   "linea": 1,
+   "file": "reel-23/video/assets/audio/tic-reloj.wav",
+   "vol": 0.26,
+   "nota": "foley reloj mecánico: 243 días terrestres (peak +0.07s en 5.74)"
+  },
+  {
+   "t": 11.3,
+   "linea": 2,
+   "file": "reel-23/video/assets/audio/barrido-1.wav",
+   "vol": 0.28,
+   "nota": "transición: retroceso a plano general orbital con el Sol"
+  },
+  {
+   "t": 14.83,
+   "linea": 2,
+   "file": "reel-23/video/assets/audio/pop-2.wav",
+   "vol": 0.28,
+   "nota": "dato: órbita 225 días"
+  },
+  {
+   "t": 16.9,
+   "linea": 3,
+   "file": "reel-23/video/assets/audio/barrido-3.wav",
+   "vol": 0.28,
+   "nota": "zoom rasante al ecuador de Venus"
+  },
+  {
+   "t": 19.73,
+   "linea": 3,
+   "file": "reel-23/video/assets/audio/pop-1.wav",
+   "vol": 0.26,
+   "nota": "dato: solo 6,5 km/h"
+  },
+  {
+   "t": 24.4,
+   "linea": 4,
+   "file": "reel-23/video/assets/audio/pasos-prisa.wav",
+   "vol": 0.24,
+   "nota": "foley pasos sobre concreto: ritmo al que caminas cuando sales con prisa"
+  },
+  {
+   "t": 27.35,
+   "linea": 5,
+   "file": "reel-23/video/assets/audio/giro-inverso.wav",
+   "vol": 0.28,
+   "nota": "foley aire grave: giro a mitad, rotación retrógrada al revés (peak +0.51s en 27.86)"
+  },
+  {
+   "t": 32.0,
+   "linea": 6,
+   "file": "reel-23/video/assets/audio/barrido-1.wav",
+   "vol": 0.26,
+   "nota": "transición: bajada al horizonte de Venus"
+  },
+  {
+   "t": 34.89,
+   "linea": 6,
+   "file": "reel-23/video/assets/audio/pop-2.wav",
+   "vol": 0.28,
+   "nota": "revelación: Sol sale por el oeste"
+  },
+  {
+   "t": 38.55,
+   "linea": 7,
+   "file": "reel-23/video/assets/audio/tic-reloj.wav",
+   "vol": 0.26,
+   "nota": "foley reloj mecánico: 117 días entre dos amaneceres (peak +0.07s en 38.62)"
+  },
+  {
+   "t": 42.9,
+   "linea": 8,
+   "file": "reel-23/video/assets/audio/barrido-3.wav",
+   "vol": 0.26,
+   "nota": "cierre: regreso a pose de bucle del fotograma 0"
+  },
+  {
+   "t": 44.25,
+   "linea": 8,
+   "file": "reel-23/video/assets/audio/tic-reloj.wav",
+   "vol": 0.24,
+   "nota": "foley reloj mecánico: reloj avanza mucho más lento (peak +0.07s en 44.32)"
+  }
+ ]
+}

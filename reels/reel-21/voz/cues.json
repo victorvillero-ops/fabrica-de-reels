@@ -1,0 +1,98 @@
+{
+ "mezcla_objetivo_LUFS": "-14/-15, TP<=-1",
+ "total": 68.58,
+ "musica": "ninguna",
+ "cues": [
+  {
+   "t": 0.05,
+   "linea": 0,
+   "file": "reel-21/video/assets/audio/subida-1.wav",
+   "vol": 0.3,
+   "nota": "gancho: arranque órbita hacia el perfil"
+  },
+  {
+   "t": 3.16,
+   "linea": 0,
+   "file": "reel-21/video/assets/audio/pop-1.wav",
+   "vol": 0.26,
+   "nota": "gancho: casi desaparecen"
+  },
+  {
+   "t": 8.68,
+   "linea": 1,
+   "file": "reel-21/video/assets/audio/pop-2.wav",
+   "vol": 0.28,
+   "nota": "escala: 282.000 kilómetros"
+  },
+  {
+   "t": 14.81,
+   "linea": 2,
+   "file": "reel-21/video/assets/audio/barrido-1.wav",
+   "vol": 0.28,
+   "nota": "zoom rápido al borde del anillo"
+  },
+  {
+   "t": 18.85,
+   "linea": 2,
+   "file": "reel-21/video/assets/audio/pop-1.wav",
+   "vol": 0.28,
+   "nota": "grosor: apenas 10 metros"
+  },
+  {
+   "t": 25.55,
+   "linea": 3,
+   "file": "reel-21/video/assets/audio/pop-2.wav",
+   "vol": 0.26,
+   "nota": "comparación: un folio"
+  },
+  {
+   "t": 35.19,
+   "linea": 4,
+   "file": "reel-21/video/assets/audio/hielo-cristal.wav",
+   "vol": 0.3,
+   "nota": "foley hielo: fragmentos de hielo de agua (peak +0.16s en 35.35)"
+  },
+  {
+   "t": 36.36,
+   "linea": 5,
+   "file": "reel-21/video/assets/audio/barrido-3.wav",
+   "vol": 0.32,
+   "nota": "giro central: se están deshaciendo"
+  },
+  {
+   "t": 47.61,
+   "linea": 6,
+   "file": "reel-21/video/assets/audio/lluvia-hielo.wav",
+   "vol": 0.22,
+   "nota": "foley lluvia de anillos: lluvia constante"
+  },
+  {
+   "t": 56.99,
+   "linea": 7,
+   "file": "reel-21/video/assets/audio/pop-1.wav",
+   "vol": 0.3,
+   "nota": "cuenta atrás: menos de 100 millones de años"
+  },
+  {
+   "t": 59.16,
+   "linea": 8,
+   "file": "reel-21/video/assets/audio/barrido-3.wav",
+   "vol": 0.3,
+   "nota": "cierre: regreso a pose de bucle"
+  },
+  {
+   "t": 66.55,
+   "linea": 8,
+   "file": "reel-21/video/assets/audio/pop-2.wav",
+   "vol": 0.28,
+   "nota": "remate: fecha de caducidad"
+  },
+  {
+   "t": 67.86,
+   "linea": 8,
+   "file": "reel-21/video/assets/audio/barrido-1.wav",
+   "vol": 0.24,
+   "nota": "cola: enlaza con el bucle inicial"
+  }
+ ]
+}

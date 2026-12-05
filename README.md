@@ -1,23 +1,25 @@
 # Fábrica de reels con Claude Code
 
-Sistema para producir **reels verticales en español (1080×1920)** con un equipo de agentes de Claude Code, voces de IA locales verificadas y vídeo generado por código (HyperFrames + three.js + GSAP). Incluye la **serie GTA 6** (reels 03–08) como ejemplo completo y reutilizable.
+Sistema para producir **reels verticales en español (1080×1920)** y vídeos largos documentales con un equipo de agentes de Claude Code / Antigravity, voces de IA locales verificadas y vídeo generado por código (HyperFrames + three.js / Canvas 2D + GSAP). Incluye la **serie GTA 6** (reels 03–08) y la **serie de datos «undatoenunminuto»** (builder `reels/serie-dato/` y reels 20–25) como ejemplos completos y reutilizables.
 
-> Repositorio privado para compartir el método con amigos. No incluye vídeos, audios ni voces clonadas: solo código, guiones y guías. Para rehacer un reel necesitas generar tu propia voz (ver más abajo).
+> No incluye vídeos, audios ni voces clonadas: solo código, guiones, datos verificados y guías. Para rehacer un reel necesitas generar tu propia voz (ver más abajo).
 
 ## Qué hay aquí
 
 | Ruta | Qué es |
 |---|---|
-| `CLAUDE.md` | Instrucciones que Claude Code lee al abrir la carpeta: pipeline completo, comandos y reglas de calidad. **Empieza por aquí.** |
-| `.claude/agents/` | El equipo de agentes (mitología griega): `hermes` (investigación, estrategia y guiones; absorbió a Atenea el 27-11-2026), `eco` (voz y audio), `hefesto` (vídeo), `argos` (revisión de calidad), `prometeo` (herramientas). Aparcados en `.claude/agentes-archivados/`: `dedalo` (web) y `mnemosine` (conocimiento/documentos). |
-| `reels/serie/` | Builder compartido de la serie GTA: `serie.py` (clase `Reel`: tiempos por palabra, subtítulos, SFX, mundo 3D), `mundo_base.js` (Leonida al atardecer), `ayudas.js` (cámara, etiquetas 3D), `herramientas/` (transcripción, acento, similitud de voz, tiempos por palabra) y `PROMPT-serie-gta.md` (prompt listo para pegar en una sesión nueva y hacer otro reel). |
-| `reels/reel-0X/` | Cada reel: `guion.md` (guion, fuentes, análisis), `voz/frases.txt` + scripts de voz, `video/fuente/construir.py` (genera el HTML del vídeo) y `tiempos.json`/`palabras.json`. |
+| `CLAUDE.md` / `AGENTS.md` | Instrucciones para Claude Code y Antigravity: pipeline completo, comandos y reglas de calidad. **Empieza por aquí.** |
+| `.claude/agents/` | El equipo de agentes (mitología griega) para Claude Code: `hermes` (investigación, estrategia y guiones; absorbió a Atenea el 27-11-2026), `eco` (voz y audio), `hefesto` (vídeo), `argos` (revisión independiente de datos y calidad), `prometeo` (herramientas) y `talos` (ejecución mecánica en Haiku). Espejo para Antigravity en `.agents/plugins/content-machine/`. Aparcados en `.claude/agentes-archivados/`: `dedalo` y `mnemosine`. |
+| `reels/serie/` | Builder compartido de la serie GTA: `serie.py` (clase `Reel`), `mundo_base.js` (Leonida al atardecer), `ayudas.js`, `herramientas/` (transcripción, acento, similitud, `preflight.py`, `finalizar.py`) y `PROMPT-serie-gta.md`. |
+| `reels/serie-dato/` | Builder compartido de la serie «undatoenunminuto» (2D y 3D): `dato.py` (`Dato`), `ayudas.js`, `ayudas3d.js` (Three.js r149), `medir_captions.mjs` y `LEEME.md`. |
+| `reels/reel-03..08/`, `reels/reel-20..25/` | Fuentes de cada reel: guion/datos verificados, `voz/frases.txt` + `unir_frases.py`, `video/fuente/construir.py` (+ `escenas.js` en serie-dato) y `tiempos.json`/`palabras.json`. |
+| `investigacion-voz/informe-voicestudio.md` | Investigación empírica de pronunciación, pausas y semillas en VoiceStudio. |
 | `perfil/perfil.html` | La foto de perfil de la cuenta, dibujada en SVG. |
 | `skills-lock.json` | Lista exacta de las skills de terceros que usa el sistema (repositorio y commit de cada una). |
 
 ## Cómo se hace un reel (resumen)
 
-Cadena del equipo: **hermes → argos (datos) → eco → hefesto → argos (final)**.
+Cadena del equipo: **hermes → argos (datos) → eco → hefesto → talos (`finalizar.py`) → argos (final)**.
 
 1. **Investigación y guion** (hermes): primero los datos, con dos fuentes por cifra, en `voz/datos.md`; luego el formato lista "7 cosas", gancho directo, contador 1/7, cierre en bucle. Una frase por línea en `voz/frases.txt`.
 2. **Verificación independiente** (argos, antes de la voz): cada dato de `datos.md` con una fuente distinta; nada de rumores como hechos.
@@ -48,7 +50,7 @@ El código se escribió para una máquina concreta y tiene algunas rutas fijas:
 | `reels/serie/herramientas/transcribe.js` | `D:/openwhispr-dev/...` (OpenWhispr y su `sherpa-onnx`) |
 | `reels/serie/herramientas/acento.py`, `transcribir_palabras.py`, `similitud.py` | modelo `faster-whisper` dentro de la carpeta de VoiceStudio |
 | `reels/reel-0X/voz/generar_frases.py` | ruta a `reels/serie` |
-| `CLAUDE.md`, `.claude/agents/*.md`, `PROMPT-serie-gta.md` | `D:\El Claudio\MODEL 2` y `D:\Skills y Modelos Locales\...` |
+| `CLAUDE.md`, `.claude/agents/*.md`, `PROMPT-serie-gta.md` | `D:\Antigravity\CONTENT MACHINE MIGRATED` y `D:\Skills y Modelos Locales\...` |
 
 Lo más fácil: abre la carpeta en Claude Code y pídele *"adapta las rutas de este repo a mi PC"*.
 

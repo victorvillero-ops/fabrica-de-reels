@@ -20,7 +20,8 @@ function newest(dirs) { return dirs.filter(Boolean).sort((a, b) => fs.statSync(b
 function findPuppeteer() {
   const base = path.join(process.env.LOCALAPPDATA || "", "npm-cache", "_npx");
   const dirs = fs.existsSync(base) ? fs.readdirSync(base).map((d) => path.join(base, d, "node_modules")) : [];
-  const ok = dirs.filter((d) => fs.existsSync(path.join(d, "puppeteer-core", "package.json")));
+  const globalNm = path.join(process.env.APPDATA || "", "npm", "node_modules", "hyperframes", "node_modules");
+  const ok = [...dirs, globalNm].filter((d) => fs.existsSync(path.join(d, "puppeteer-core", "package.json")));
   const d = newest(ok);
   if (!d) throw new Error("No encuentro puppeteer-core en la caché de npx de HyperFrames (ejecuta un 'check' de HyperFrames una vez).");
   return createRequire(path.join(d, "x.js"))("puppeteer-core");

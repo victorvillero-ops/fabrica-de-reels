@@ -4,18 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this workspace is
 
-Not a single app: a Windows 11 workspace for producing **Spanish-language vertical reels** (1080×1920) with AI voices and code-rendered video. The user writes in Spanish; reply in Spanish. It is not a git repository.
+Not a single app: a Windows 11 workspace for producing **Spanish-language vertical reels** (1080×1920) with AI voices and code-rendered video. The user writes in Spanish; reply in Spanish.
 
 | Path | What it is |
 |---|---|
 | `reels/reel-NN/` | one reel each: `voz/` (voice), `video/` (HyperFrames project), final `.mp4` files next to them |
-| `reels/serie/` | shared code for the GTA 6 series (reels 03–05) and `herramientas/` (voice verification helpers) |
-| `reels/reel-02/remotion/`, `reels/muestra-motion-canvas/mc/` | one-off comparisons in Remotion and Motion Canvas; HyperFrames is the default |
+| `reels/serie/` | shared code for the GTA 6 series (reels 03–08) and `herramientas/` (voice verification helpers, `preflight.py`, `finalizar.py`) |
+| `reels/serie-dato/` | shared builder for the «undatoenunminuto» data-reel series (reels 20–25+): `dato.py` (`Dato`), `ayudas.js` (2D), `ayudas3d.js` (Three.js r149), `medir_captions.mjs` — read `reels/serie-dato/LEEME.md` |
+| `investigacion-voz/informe-voicestudio.md` | empirical rules for VoiceStudio Spanish pronunciation, pauses and script formatting |
 | `lemo-opuscar/` | separate cloned project with its own `CLAUDE.md` — read that when working inside it |
-| `.claude/skills/` | symlink to `D:\Skills y Modelos Locales\Skills\` — the 42 active skills (HyperFrames, earshot, real-sound, GSAP core, viral/reel skills…). Some are symlinks into `.agents/skills/`, installed with `npx skills add` (see `skills-lock.json`) |
+| `.claude/skills/` | junction to `D:\Skills y Modelos Locales\Skills\` — the active skills (HyperFrames, earshot, real-sound, GSAP core, viral/reel skills…). `.agents/skills/` is an identical junction (see `skills-lock.json`) |
+| `.agents/plugins/content-machine/`, `AGENTS.md` | Antigravity mirror of `.claude/agents/` and `CLAUDE.md`; keep both agent sets aligned when updating rules |
 | `D:\Skills y Modelos Locales\Skills-aparcadas\` | 16 skills parked on 2026-11-27 to cut startup tokens: web (impeccable, design-taste-frontend, animate, gsap-react, gsap-frameworks, gsap-scrolltrigger, copywriting), Obsidian/second-brain (obsidian-*, json-canvas, second-brain*) and remotion-best-practices. Not deleted: move a folder back into `Skills\` to reactivate it (next session), or read its `SKILL.md` directly for one-off use |
-| `historical-assets/<project>/` | archive photos for long-form history videos (YouTube channel, horizontal ≤12 min), made by the `historical-image-researcher` skill (Commons/NARA/LoC, copyright engine). Only `assets-aprobados.json` may reach the edit; `prueba-ww2/` is the skill's test run. Reusable approved assets: `historical-assets/biblioteca/` (`hir.py biblioteca buscar|exportar|agregar`). Episodes start from `~/lemo-my-styles/expediente-aereo/plantilla-episodio/` with `BRIEF-EPISODIO-TIPO.md`; run each episode in a fresh session (long sessions re-read their whole history every turn). Style for these episodes: the user's Lemo style **Expediente Aéreo** (`~/lemo-my-styles/expediente-aereo/`, approved 2026-11-27; samples in `canal-animaciones/muestras-estilo/`) |
-| `ATLAS/` | empty on purpose (a shelved project) |
+| `historical-assets/<project>/` | archive photos for long-form history videos (YouTube channel, horizontal ≤12 min), made by the `historical-image-researcher` skill (Commons/NARA/LoC, copyright engine). Only `assets-aprobados.json` may reach the edit. Reusable approved assets: `historical-assets/biblioteca/` (always pass `HIR_BIBLIOTECA="D:/Antigravity/CONTENT MACHINE MIGRATED/historical-assets/biblioteca"` to `hir.py biblioteca buscar|exportar|agregar`). Episodes start from `~/lemo-my-styles/expediente-aereo/plantilla-episodio/` with `BRIEF-EPISODIO-TIPO.md`; run each episode in a fresh session (long sessions re-read their whole history every turn). Style for these episodes: the user's Lemo style **Expediente Aéreo** (`~/lemo-my-styles/expediente-aereo/`, approved 2026-11-27) |
 | `package.json` | only `matter-js`; no scripts |
 
 External tools live outside the repo: VoiceStudio (CLI `voicestudio`), the voice repository `D:\Skills y Modelos Locales\Voces\` (read its `LEEME - Repositorio de voces.md`), OpenWhispr at `D:\openwhispr-dev` (its Parakeet model is used for transcription checks), yt-dlp, Obsidian, ComfyUI, ffmpeg.
@@ -74,7 +75,7 @@ Parked agents in `.claude/agentes-archivados/` (not loaded; move back into `agen
 Run HyperFrames through the skill's CLI, from the reel's `video/` folder:
 
 ```bash
-HF="/d/El Claudio/MODEL 2/.claude/skills/hyperframes/scripts/plugin-cli.mjs"
+HF="/d/Antigravity/CONTENT MACHINE MIGRATED/.claude/skills/hyperframes/scripts/plugin-cli.mjs"
 cd reels/reel-05/video
 PYTHONIOENCODING=utf-8 python fuente/construir.py        # rebuild generated HTML
 node "$HF" check                                          # must end "Check passed" (0 errors)
@@ -122,5 +123,5 @@ SFX come from `earshot make --sound <name> -o file.wav` (reuse the WAVs already 
 
 - Console encoding is cp1252: set `PYTHONIOENCODING=utf-8` when Python prints Spanish/Chinese text, and open files with `encoding="utf-8"`.
 - `python3` is the Microsoft Store stub here; use `python` (3.13 default, 3.12 via `py -3.12`).
-- Paths contain spaces (`D:\El Claudio\MODEL 2`, `D:\Skills y Modelos Locales`): always quote them. In heredocs passed to Python, use forward slashes to avoid stray `\r`/escape issues.
+- Paths contain spaces (`D:\Antigravity\CONTENT MACHINE MIGRATED`, `D:\Skills y Modelos Locales`): always quote them. In heredocs passed to Python, use forward slashes to avoid stray `\r`/escape issues.
 - Some tools install to `D:\Skills y Modelos Locales\` by user preference (yt-dlp, Obsidian, MiKTeX, manimgl venv, ClaudeAnimationBase, motion-canvas); prefer that location for new programs.

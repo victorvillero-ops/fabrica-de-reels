@@ -3,29 +3,45 @@
 !/.gitignore
 !/README.md
 !/CLAUDE.md
+!/AGENTS.md
 !/skills-lock.json
 !/package.json
 
-# agentes del equipo (los impeccable-* vienen con la skill impeccable y no se comparten)
+# agentes del equipo (Claude Code + espejo Antigravity; los impeccable-* no se comparten)
 !/.claude/
 /.claude/*
 !/.claude/agents/
 !/.claude/agentes-archivados/
 /.claude/agentes-archivados/impeccable/
 /.claude/agents/impeccable-*
+!/.agents/
+/.agents/*
+!/.agents/plugins/
 
-# reels: builder de la serie, scripts de voz, guiones y fuentes de cada vídeo
+# investigación de voz (reglas empíricas de VoiceStudio referenciadas en CLAUDE.md)
+!/investigacion-voz/
+/investigacion-voz/*
+!/investigacion-voz/informe-voicestudio.md
+
+# reels: builders compartidos (GTA y serie-dato), scripts de voz, guiones y fuentes de cada vídeo
 !/reels/
 /reels/*
 !/reels/serie/
+!/reels/serie-dato/
 !/reels/reel-03/
 !/reels/reel-04/
 !/reels/reel-05/
 !/reels/reel-06/
 !/reels/reel-07/
 !/reels/reel-08/
+!/reels/reel-20/
+!/reels/reel-21/
+!/reels/reel-22/
+!/reels/reel-23/
+!/reels/reel-24/
+!/reels/reel-25/
 
-# dentro de cada reel, nada de medios, renders ni HTML generado
+# dentro de cada reel, nada de medios, renders, revisiones temporales ni HTML generado
 *.mp4
 *.wav
 *.m4a
@@ -36,15 +52,19 @@
 *.jpeg
 /reels/reel-*/capturas/
 /reels/reel-*/revision-argos/
+/reels/reel-*/revision*argos*.md
+/reels/reel-*/voz/revision*argos*.md
 /reels/reel-*/voz/frases/
 /reels/reel-*/video/assets/
 /reels/reel-*/video/compositions/
 /reels/reel-*/video/index.html
 /reels/reel-*/video/.hyperframes/
 /reels/reel-*/video/node_modules/
+/reels/reel-*/video/package-lock.json
 /reels/reel-*/voz/_union/
-/reels/reel-*/voz/frases.v1-hermes.txt
+/reels/reel-*/voz/frases.*.txt
 __pycache__/
+*.pyc
 *.log
 log.txt
 gen.log

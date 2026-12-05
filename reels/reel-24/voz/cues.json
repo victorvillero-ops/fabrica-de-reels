@@ -1,0 +1,98 @@
+{
+ "mezcla_objetivo_LUFS": "-14/-15, TP<=-1",
+ "total": 47.363,
+ "musica": "ninguna",
+ "cues": [
+  {
+   "t": 0.05,
+   "linea": 0,
+   "file": "reel-24/video/assets/audio/subida-1.wav",
+   "vol": 0.28,
+   "nota": "gancho: arranque nube geométrica disolviéndose hacia el cable"
+  },
+  {
+   "t": 2.78,
+   "linea": 0,
+   "file": "reel-24/video/assets/audio/burbujas-fondo.wav",
+   "vol": 0.24,
+   "nota": "foley agua profunda: descenso al fondo del océano"
+  },
+  {
+   "t": 5.15,
+   "linea": 1,
+   "file": "reel-24/video/assets/audio/pop-1.wav",
+   "vol": 0.28,
+   "nota": "dato: 99 % del tráfico intercontinental"
+  },
+  {
+   "t": 12.25,
+   "linea": 2,
+   "file": "reel-24/video/assets/audio/pop-2.wav",
+   "vol": 0.28,
+   "nota": "dato: +1,4 millones de kilómetros"
+  },
+  {
+   "t": 17.25,
+   "linea": 3,
+   "file": "reel-24/video/assets/audio/barrido-3.wav",
+   "vol": 0.28,
+   "nota": "transición en picado desde el globo hacia el océano profundo"
+  },
+  {
+   "t": 22.05,
+   "linea": 4,
+   "file": "reel-24/video/assets/audio/pop-1.wav",
+   "vol": 0.26,
+   "nota": "dato: 8.000 metros abajo, grosor de manguera"
+  },
+  {
+   "t": 26.25,
+   "linea": 5,
+   "file": "reel-24/video/assets/audio/barrido-1.wav",
+   "vol": 0.26,
+   "nota": "exploded view telescópico en 4 capas"
+  },
+  {
+   "t": 29.05,
+   "linea": 5,
+   "file": "reel-24/video/assets/audio/clic-metal.wav",
+   "vol": 0.25,
+   "nota": "foley metálico: capas de cobre, acero y polietileno"
+  },
+  {
+   "t": 32.3,
+   "linea": 6,
+   "file": "reel-24/video/assets/audio/pop-2.wav",
+   "vol": 0.28,
+   "nota": "dato: +100 averías anuales"
+  },
+  {
+   "t": 33.89,
+   "linea": 6,
+   "file": "reel-24/video/assets/audio/golpe-ancla.wav",
+   "vol": 0.28,
+   "nota": "foley golpe metálico de ancla enganchando el cable (peak +0.01s en 33.90)"
+  },
+  {
+   "t": 38.45,
+   "linea": 7,
+   "file": "reel-24/video/assets/audio/pulso-red.wav",
+   "vol": 0.26,
+   "nota": "foley pulso de red: desvío automático de datos (peak +0.01s en 38.46)"
+  },
+  {
+   "t": 41.4,
+   "linea": 8,
+   "file": "reel-24/video/assets/audio/barrido-3.wav",
+   "vol": 0.26,
+   "nota": "cierre: regreso a pose de bucle del fotograma 0"
+  },
+  {
+   "t": 42.31,
+   "linea": 8,
+   "file": "reel-24/video/assets/audio/pulso-red.wav",
+   "vol": 0.24,
+   "nota": "foley pulso de luz: próximo mensaje cruzando el planeta (peak +0.01s en 42.32)"
+  }
+ ]
+}
