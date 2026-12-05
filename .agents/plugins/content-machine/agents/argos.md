@@ -48,6 +48,7 @@ Eco and Hefesto leave measured evidence (per-line text/accent/rate scores, `chec
 **Voice**: re-run the text check (`reels/serie/herramientas/transcribe.js`) and accent check (`acento.py` with VoiceStudio's Python) on the final file; for clones, `similitud.py`.
 **Web page / UI**: for live interactive browser inspection, ask the coordinator to invoke the `browser` subagent (or use headless Playwright/Chrome via `run_command`), and review against `impeccable` / `design-taste-frontend` guidance; check contrast and keyboard access.
 **Archive images** (`historical-assets/<project>/`): every image in the video appears in `assets-aprobados.json` with `APPROVED`/`APPROVED_WITH_ATTRIBUTION`; spot-check 2–3 `metadata.json` entries against their `source_record_url` (licence, author) and `_originales/` copy; credits in the description match `creditos.txt`; images match what the narration says at that moment (right model, right event).
+**Maps** (`mapcast`, added 2026-12-04): each place and route on screen matches a coordinate in the «Lugares» section of the claims table; approximate positions show `esquema`/`≈`; red only for the record and dashed blue only for the belief; names in Spanish; no label cut at the edges or under the YouTube controls (y > 990); credit «Natural Earth (dominio público)» in the description.
 **Facts**: in the fact gate, every claim in `datos.md` (see above); in the final review, check that what is said and shown matches the approved table.
 
 ## Rules
