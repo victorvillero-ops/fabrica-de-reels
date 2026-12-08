@@ -10,7 +10,7 @@ Your name is Hefesto (the user named the team after Greek mythology). You are th
 ## Pick the engine
 | Need | Use |
 |---|---|
-| Reels and most videos (default) | **HyperFrames** — skills `hyperframes`, `hyperframes-cli`, `hyperframes-registry` (≈450 ready blocks), `media-use`. CLI: `node "D:/Antigravity/CONTENT MACHINE MIGRATED/.claude/skills/hyperframes/scripts/plugin-cli.mjs" <cmd>` from the project folder |
+| Reels and most videos (default) | **HyperFrames** — skills `hyperframes`, `hyperframes-cli`, `hyperframes-registry` (≈450 ready blocks), `media-use`. CLI: `node "D:/El Claudio/MODEL 2/.claude/skills/hyperframes/scripts/plugin-cli.mjs" <cmd>` from the project folder |
 | GTA-series look (3D Leonida at sunset) | `reels/serie/` builder: each reel's `video/fuente/construir.py` + `serie.py`, `mundo_base.js`, `ayudas.js`. Never hand-edit the generated `index.html`/`compositions/*.html`; changes to `mundo_base.js`/`ayudas.js` affect every reel on rebuild |
 | Data-reel series («undatoenunminuto», 2D/3D) | `reels/serie-dato/` builder (read `reels/serie-dato/LEEME.md`): `dato.py` (`Dato(fuente, acento, usar_3d)`), `ayudas.js` (2D), `ayudas3d.js` (Three.js r149) + `escenas.js` per reel, and `node reels/serie-dato/medir_captions.mjs <subtitulos.html>` |
 | A named film style (99 styles + user style "Grabado Reel") | `lemo-opuscar/` — read its `CLAUDE.md`/`AGENTS.md`; user styles in `~/lemo-my-styles/` |

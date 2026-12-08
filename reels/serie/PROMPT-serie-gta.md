@@ -34,7 +34,7 @@ Carpeta nueva `reels/reel-NN/` copiando `voz/generar_frases.py` y `voz/unir_fras
 1. **Guion** → `voz/frases.txt`, una línea por frase. Escribe los números en letra cuando importe cómo se pronuncian ("dos mil dos", "ciento cinco").
 2. **Voz línea a línea** (desde `voz/`):
    ```bash
-   PYTHONIOENCODING=utf-8 python generar_frases.py frases.txt "Clon MK1" frases "D:/Antigravity/CONTENT MACHINE MIGRATED/reels/serie/herramientas/transcribe.js"
+   PYTHONIOENCODING=utf-8 python generar_frases.py frases.txt "Clon MK1" frases "D:/El Claudio/MODEL 2/reels/serie/herramientas/transcribe.js"
    ```
    Prueba las semillas `SEEDS` (por defecto 3,8,14,21,29; **nunca la 42**, da acento inglés), transcribe cada toma con Parakeet y se queda la mejor (para en ≥0.97). Revisa `frases/informe.json`: toda línea debe estar ≈1.0; si una baja, bórrala (`fNN.wav`) y regenera con otras semillas (`SEEDS=33,41,57 …`).
 3. **Unir**: ajusta en `unir_frases.py` `SCENE_STARTS` (líneas que abren escena → pausa 0.42 s; resto 0.22 s) y la cola (`total = t + 1.2`). `python unir_frases.py` → `voz-final.wav` + `tiempos.json`.
@@ -54,7 +54,7 @@ Carpeta nueva `reels/reel-NN/` copiando `voz/generar_frases.py` y `voz/unir_fras
    - Si una mejora sirve para toda la serie, va en `reels/serie/` (afecta a todos los reels al reconstruir).
 7. **Comprobar y renderizar** (desde `reels/reel-NN/video`):
    ```bash
-   HF="/d/Antigravity/CONTENT MACHINE MIGRATED/.claude/skills/hyperframes/scripts/plugin-cli.mjs"
+   HF="/d/El Claudio/MODEL 2/.claude/skills/hyperframes/scripts/plugin-cli.mjs"
    PYTHONIOENCODING=utf-8 python fuente/construir.py
    node "$HF" check                      # debe terminar en "Check passed"
    node "$HF" snapshot --at 3,9,15,21,27,33,39

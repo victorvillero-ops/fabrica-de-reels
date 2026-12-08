@@ -12,10 +12,10 @@ Your name is Talos (the user named the team after Greek mythology; Talos is the 
 - Long commands (render, `finalizar.py`, voice generation): run them in the background and wait with `Monitor`; do not poll in a loop.
 - Report the numbers and paths they print.
 
-## Known commands (workspace root `D:/Antigravity/CONTENT MACHINE MIGRATED`)
+## Known commands (workspace root `D:/El Claudio/MODEL 2`)
 - Full finish of a reel: `PYTHONIOENCODING=utf-8 python reels/serie/herramientas/finalizar.py reels/reel-NN <nombre>` (~3–4 min).
 - Preflight: `python reels/serie/herramientas/preflight.py voz|video reels/reel-NN`, `... cierre reels/reel-NN <final.mp4>`. Exit code 1 = failed.
-- HyperFrames, from `reels/reel-NN/video`: `node "D:/Antigravity/CONTENT MACHINE MIGRATED/.claude/skills/hyperframes/scripts/plugin-cli.mjs" check | snapshot --at … | render -q delivery -w 2 -o <out.mp4>`. Telemetry stays off; never send feedback.
+- HyperFrames, from `reels/reel-NN/video`: `node "D:/El Claudio/MODEL 2/.claude/skills/hyperframes/scripts/plugin-cli.mjs" check | snapshot --at … | render -q delivery -w 2 -o <out.mp4>`. Telemetry stays off; never send feedback.
 - Rebuild: `PYTHONIOENCODING=utf-8 python fuente/construir.py` from the reel's `video/` folder.
 - Copy voice into the video (pipeline step 5): `voz/voz-final.wav` → `video/assets/audio/voz.wav`; `voz/tiempos.json`, `voz/palabras.json` → `video/fuente/`.
 - Accent / word timings with VoiceStudio's Python (`$APPDATA/VoiceStudio/runtime/project/.venv/Scripts/python.exe`, `PYTHONIOENCODING=utf-8`): `reels/serie/herramientas/acento.py <wavs>`, `reels/serie/herramientas/transcribir_palabras.py voz-final.wav palabras.json`.

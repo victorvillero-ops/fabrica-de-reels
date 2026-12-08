@@ -38,6 +38,22 @@ R.entregar(R.mundo(TEXTOS, (R.fuente / "escenas.js").read_text(encoding="utf-8")
 `rr` `bloque` (tecla con canto) `disco` `cifra` (texto-objeto) · `rotulo(id,t,a,b,{cero,dx,dy})` muestra un `.big/.tag` ·
 `cortina(t,t0,d,color)` transición diagonal (solo si no se puede transformar).
 
+## Ritmo y animación (aprobado por el usuario con el reel 26, 2026-12)
+
+Es el nivel por defecto de los próximos reels. Ejemplo vivo: `reels/reel-26/video/fuente/` (`construir.py` + `escenas.js`).
+
+- **Un objeto protagonista** grande que se transforma (pose, zoom, corte, capas) y sigue en pantalla entre escenas.
+- **Un evento visual nuevo cada ~0,7 s** (nunca más de 1,5 s sin uno): chip, anillo que pulsa, símbolo, objeto que entra o cambio de pose.
+- **Un concepto = un color fijo + un chip** en mayúsculas (texto tinta, línea guía al detalle). Solo la paleta de `dato.py`.
+- **7–8 escenas** de 3–10 s con cambio de fondo, unidas por `cortina()` diagonal violeta/azul de ~0,24 s con whoosh.
+- Subtítulo palabra por palabra con la palabra clave en color.
+- Guion: pregunta cotidiana → «lo raro es que…» → 4–5 pasos del mecanismo → pregunta binaria → «Síguenos para más videos educativos.» (~110 palabras, ~43 s).
+- Cierre: «+ Seguir» que el protagonista pulsa → «Siguiendo», anillo y partículas, y vuelta a la pose del fotograma 0.
+- Sin música; whoosh en cada cortina y pop en cada chip.
+
+**Voz:** Clon MK1, seeds `21,14,3,8,29` (`EXTRA=35,47,56,64,77`). Revisar los huecos entre frases en `voz-final.wav`
+(en el reel 26 una toma traía un golpe tras 0,3 s de silencio; se silencia con `TAIL_MUTE` en `reels/reel-26/voz/unir_frases.py`).
+
 ## Reglas
 
 1. Objeto desde y ≈ 510 hasta **sangre en 1920**; nada importante bajo 1248; nada del objeto por encima de 505 (banda 300–480).

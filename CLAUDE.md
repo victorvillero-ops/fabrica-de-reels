@@ -16,7 +16,7 @@ Not a single app: a Windows 11 workspace for producing **Spanish-language vertic
 | `.claude/skills/` | junction to `D:\Skills y Modelos Locales\Skills\` — the active skills (HyperFrames, earshot, real-sound, GSAP core, viral/reel skills…). `.agents/skills/` is an identical junction (see `skills-lock.json`) |
 | `.agents/plugins/content-machine/`, `AGENTS.md` | Antigravity mirror of `.claude/agents/` and `CLAUDE.md`; keep both agent sets aligned when updating rules |
 | `D:\Skills y Modelos Locales\Skills-aparcadas\` | 16 skills parked on 2026-11-27 to cut startup tokens: web (impeccable, design-taste-frontend, animate, gsap-react, gsap-frameworks, gsap-scrolltrigger, copywriting), Obsidian/second-brain (obsidian-*, json-canvas, second-brain*) and remotion-best-practices. Not deleted: move a folder back into `Skills\` to reactivate it (next session), or read its `SKILL.md` directly for one-off use |
-| `historical-assets/<project>/` | archive photos for long-form history videos (YouTube channel, horizontal ≤12 min), made by the `historical-image-researcher` skill (Commons/NARA/LoC, copyright engine). Only `assets-aprobados.json` may reach the edit. Reusable approved assets: `historical-assets/biblioteca/` (always pass `HIR_BIBLIOTECA="D:/Antigravity/CONTENT MACHINE MIGRATED/historical-assets/biblioteca"` to `hir.py biblioteca buscar|exportar|agregar`). Episodes start from `~/lemo-my-styles/expediente-aereo/plantilla-episodio/` with `BRIEF-EPISODIO-TIPO.md`; run each episode in a fresh session (long sessions re-read their whole history every turn). Style for these episodes: the user's Lemo style **Expediente Aéreo** (`~/lemo-my-styles/expediente-aereo/`, approved 2026-11-27) |
+| `historical-assets/<project>/` | archive photos for long-form history videos (YouTube channel, horizontal ≤12 min), made by the `historical-image-researcher` skill (Commons/NARA/LoC, copyright engine). Only `assets-aprobados.json` may reach the edit. Reusable approved assets: `historical-assets/biblioteca/` (always pass `HIR_BIBLIOTECA="D:/El Claudio/MODEL 2/historical-assets/biblioteca"` to `hir.py biblioteca buscar|exportar|agregar`). Episodes start from `~/lemo-my-styles/expediente-aereo/plantilla-episodio/` with `BRIEF-EPISODIO-TIPO.md`; run each episode in a fresh session (long sessions re-read their whole history every turn). Style for these episodes: the user's Lemo style **Expediente Aéreo** (`~/lemo-my-styles/expediente-aereo/`, approved 2026-11-27) |
 | `D:\Skills y Modelos Locales\mapcast\` | animated maps engine (MIT, github.com/21prnv/mapcast) forked on branch `expediente`: dark case-file basemap, routes, points, Spanish labels for Sombra Bélica. Use through the `mapcast` skill (CLI only; its MCP server is not registered). Sample: `historical-assets/mapcast-muestra/` |
 | `package.json` | only `matter-js`; no scripts |
 
@@ -76,7 +76,7 @@ Parked agents in `.claude/agentes-archivados/` (not loaded; move back into `agen
 Run HyperFrames through the skill's CLI, from the reel's `video/` folder:
 
 ```bash
-HF="/d/Antigravity/CONTENT MACHINE MIGRATED/.claude/skills/hyperframes/scripts/plugin-cli.mjs"
+HF="/d/El Claudio/MODEL 2/.claude/skills/hyperframes/scripts/plugin-cli.mjs"
 cd reels/reel-05/video
 PYTHONIOENCODING=utf-8 python fuente/construir.py        # rebuild generated HTML
 node "$HF" check                                          # must end "Check passed" (0 errors)

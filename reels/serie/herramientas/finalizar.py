@@ -12,13 +12,37 @@
 Captures still have to be LOOKED AT (labels pointing at off-screen objects, ugly frames): the script only measures.
 Audio is measured, not heard.
 """
-import json, os, re, subprocess, sys, time
+import json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 _HF_CLAUDE = HERE.parents[2] / ".claude/skills/hyperframes/scripts/plugin-cli.mjs"
 _HF_AGENTS = HERE.parents[2] / ".agents/skills/hyperframes/scripts/plugin-cli.mjs"
 HF = _HF_CLAUDE if _HF_CLAUDE.exists() else _HF_AGENTS
+
+
+def usar_ffmpeg_con_h264():
+    """Pone delante en PATH un ffmpeg con libx264 si el primero no lo tiene (el de ~/.raea/bin no lo trae)."""
+    def sirve(exe):
+        if not exe:
+            return False
+        r = subprocess.run([exe, "-hide_banner", "-encoders"], capture_output=True, text=True, errors="replace")
+        return "libx264" in r.stdout
+
+    actual = os.environ.get("HYPERFRAMES_FFMPEG_PATH") or shutil.which("ffmpeg")
+    if not sirve(actual):
+        paquetes = Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft/WinGet/Packages"
+        actual = next((str(p) for p in sorted(paquetes.glob("Gyan.FFmpeg*/*/bin/ffmpeg.exe"), reverse=True)
+                       if sirve(str(p))), None)
+        if not actual:
+            sys.exit("FALLA: no hay ffmpeg con libx264 (winget install --id Gyan.FFmpeg -e).")
+        print(f"ffmpeg con H.264: {actual}")
+    # os.environ (no solo ENV): en Windows el ejecutable "ffmpeg" se busca con el PATH de este proceso
+    os.environ["PATH"] = str(Path(actual).parent) + os.pathsep + os.environ["PATH"]
+    os.environ["HYPERFRAMES_FFMPEG_PATH"] = actual
+
+
+usar_ffmpeg_con_h264()
 ENV = {**os.environ, "PYTHONIOENCODING": "utf-8", "DO_NOT_TRACK": "1"}
 
 
